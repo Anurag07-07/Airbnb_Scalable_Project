@@ -34,6 +34,9 @@ This README reflects the implementation currently present in this service. Featu
 | --- | --- | --- |
 | `GET` | `/api/v1/ping/` | Runs Zod validation and then returns `Pong!` |
 | `GET` | `/api/v1/ping/health` | Returns `OK` with HTTP 200 |
+| `POST` | `/api/v1/hotels/` | Validates and creates a hotel |
+| `GET` | `/api/v1/hotels/:id` | Finds a hotel by ID |
+| `GET` | `/api/v1/hotels/health` | A hotel health route is defined, but `/:id` may match it first |
 | `ALL` | `/api/v2/*` | Router scaffold exists; no routes are implemented yet |
 
 The ping response is:
@@ -72,6 +75,10 @@ The ping response is:
   - `location`
   - `created_at`
   - `updated_at`
+- An add-rating migration adds `rating` and `rating_count` columns
+- A Sequelize `Hotel` model maps the hotel table to the TypeScript application
+- The service authenticates the Sequelize database connection during server startup
+- Hotel request data is described by a Zod validator and a TypeScript DTO
 - The migration includes an undo operation that drops the `hotels` table
 - Initial `.env` setup is present for local development
 
@@ -81,27 +88,42 @@ The ping response is:
 hotelService/
 |-- src/
 |   |-- config/
-|   |   |-- config.ts                 # Sequelize environment configuration
-|   |   |-- index.ts                  # Application environment configuration
-|   |   |-- logger.config.ts          # Winston configuration
-|   |   `-- sequelize.config.js       # Sequelize TypeScript bootstrap
+|   |   |-- db.config.js             # Sequelize CLI database configuration
+|   |   |-- index.ts                 # Application environment configuration
+|   |   |-- logger.config.ts         # Winston configuration
+|   |   `-- sequelize.config.js      # Sequelize TypeScript bootstrap
 |   |-- controllers/
+|   |   |-- hotel.controller.ts
 |   |   `-- ping.controller.ts
 |   |-- db/
 |   |   |-- migrations/
-|   |   |   `-- create-table-hotel.ts
+|   |   |   |-- 20261226164239-create-table-hotel.ts
+|   |   |   `-- 20261227193732-add-rating-column.ts
 |   |   `-- models/
-|   |       `-- index.js
+|   |       |-- hotel.ts
+|   |       |-- index.js
+|   |       `-- sequelize.ts
+|   |-- dtos/
+|   |   `-- hotel.dtos.ts
 |   |-- middlewares/
 |   |   |-- correlation.middleware.ts
 |   |   `-- error.middleware.ts
+|   |-- repository/
+|   |   `-- hotel.repo.ts
 |   |-- routers/
 |   |   |-- v1/
+|   |   |   |-- hotel.router.ts
+|   |   |   |-- index.router.ts
+|   |   |   `-- ping.router.ts
 |   |   `-- v2/
+|   |-- services/
+|   |   `-- hotel.service.ts
 |   |-- utils/
 |   |   |-- errors/
 |   |   `-- helpers/
 |   `-- validators/
+|       |-- hotel.validator.ts
+|       |-- index.ts
 |       `-- ping.validator.ts
 |-- .sequelizerc
 |-- .env
@@ -126,7 +148,7 @@ hotelService/
 2. Create a local environment file at `hotelService/.env`:
 
    ```env
-   PORT=3000
+   PORT=3001
    DB_USER=your_mysql_user
    DB_NAME=airbnb_dev
    DB_PASSWORD=your_mysql_password
@@ -153,7 +175,7 @@ hotelService/
    npm start
    ```
 
-The default server URL is `http://localhost:3000`, unless `PORT` is changed in `.env`.
+The default server URL is `http://localhost:3001`, unless `PORT` is changed in `.env`.
 
 ## Database and Sequelize Workflow
 
@@ -165,7 +187,7 @@ The `.sequelizerc` file maps Sequelize CLI paths to this project's structure:
 seeders     -> src/db/seeders
 migrations  -> src/db/migrations
 models      -> src/db/models
-config      -> src/config/config.ts
+config      -> src/config/sequelize.config.js
 ```
 
 Generate a migration:
@@ -198,7 +220,7 @@ npx sequelize-cli db:migrate:undo
 Health check:
 
 ```bash
-curl http://localhost:3000/api/v1/ping/health
+curl http://localhost:3001/api/v1/ping/health
 ```
 
 Expected response:
@@ -210,10 +232,30 @@ OK
 Ping endpoint:
 
 ```bash
-curl http://localhost:3000/api/v1/ping/
+curl http://localhost:3001/api/v1/ping/
 ```
 
 The route has Zod body validation, so body requirements and validation behavior should be verified before relying on this route.
+
+Create a hotel:
+
+```bash
+curl -X POST http://localhost:3001/api/v1/hotels/ \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Ocean View Hotel",
+    "address": "123 Beach Road",
+    "location": "Goa",
+    "rating": "4.5",
+    "ratingCount": "120"
+  }'
+```
+
+Get a hotel by ID:
+
+```bash
+curl http://localhost:3001/api/v1/hotels/1
+```
 
 ## Current Development Status
 
@@ -229,13 +271,18 @@ Implemented:
 - [x] Custom application error classes
 - [x] MySQL/Sequelize configuration
 - [x] Hotel table migration
+- [x] Hotel rating migration
+- [x] Sequelize hotel model
+- [x] Hotel DTO and Zod validator
+- [x] Hotel controller, service, and repository layers
+- [x] Create hotel endpoint
+- [x] Get hotel by ID endpoint
 - [x] Sequelize CLI path configuration
 
 Not yet implemented:
 
-- [ ] Hotel CRUD API
-- [ ] Sequelize hotel model
-- [ ] Hotel service and repository layers
+- [ ] Complete Hotel CRUD API
+- [ ] Update and delete hotel endpoints
 - [ ] API v2 routes
 - [ ] Automated tests
 - [ ] Docker/container setup
@@ -246,10 +293,14 @@ Not yet implemented:
 ## Known Implementation Notes
 
 - The ping route currently applies body validation to a `GET` request. This may need to be changed to an appropriate HTTP method or validation target.
+- The hotel validator currently accepts `rating` and `ratingCount` as strings, while the DTO and repository use numbers.
+- The hotel get-by-ID route currently returns HTTP `201`; it should generally return HTTP `200`.
+- The hotel router defines `/:id` before `/health`, so `/api/v1/hotels/health` may be captured as an ID request.
 - The v2 router is currently only a scaffold.
 - Log storage in MongoDB is marked as future work.
 - The existing `.env` file contains local credentials and is ignored by Git; a fresh setup should use environment-specific credentials instead.
 - The TypeScript project has been checked with `tsc --noEmit` successfully.
+- The migration adds `rating` as a DECIMAL column, while the current Sequelize model declares it as an integer.
 
 ## Validation
 
@@ -268,7 +319,9 @@ npx tsc --noEmit
 ## Day 2
 
 - Added `sequelize.config.js` to register TypeScript code.
-- Added `rating` and `rating_count` columns to the database.
-
-- Added `hotel Models`  
-- and setup the `database connection` 
+- Added a migration for the `rating` and `rating_count` columns.
+- Added the Sequelize `Hotel` model.
+- Added hotel DTO and Zod validation.
+- Set up the Sequelize MySQL database connection.
+- Added controller, service, and repository layers for hotels.
+- Added `POST /api/v1/hotels/` and `GET /api/v1/hotels/:id` routes.

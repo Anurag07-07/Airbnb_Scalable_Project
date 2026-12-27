@@ -1,6 +1,6 @@
 //Define the Model for Hotel
 
-import { CreationOptional, DATE, InferAttributes, InferCreationAttributes ,Model } from "sequelize";
+import { CreationOptional, DataTypes, InferAttributes, InferCreationAttributes ,Model } from "sequelize";
 import sequelize from "./sequelize";
 
 //This tell typescript compiler what are all the properties the class Hotel has
@@ -9,8 +9,8 @@ class Hotel extends Model<InferAttributes<Hotel>,InferCreationAttributes<Hotel>>
     declare name:string;
     declare address:string;
     declare location:string;
-    declare rating:number;
-    declare ratingCount:number;
+    declare rating?:number;
+    declare ratingCount?:number;
     declare createdAt:CreationOptional<Date>;
     declare updatedAt:CreationOptional<Date>
 };
@@ -21,36 +21,36 @@ class Hotel extends Model<InferAttributes<Hotel>,InferCreationAttributes<Hotel>>
 // This is for typescript layer 
 Hotel.init({
     id:{
-        type:"INTEGER",
+        type:DataTypes.INTEGER,
         autoIncrement:true,
         primaryKey:true
     },
     name:{
-        type:"STRING",
+        type:DataTypes.STRING,
         allowNull:false
     },
     location:{
-        type:"STRING",
+        type:DataTypes.STRING,
         allowNull:false
     }, 
     address:{
-        type:"STRING",
+        type:DataTypes.STRING,
         allowNull:false
     },
     createdAt:{
-        type:"DATE",
-        defaultValue: new DATE()
+        type:DataTypes.DATE,
+        defaultValue: new Date()
     },
     updatedAt:{
-        type:"DATE",
+        type:DataTypes.DATE,
         defaultValue:new Date()
     },
     rating:{
-        type:"INTEGER",
+        type:DataTypes.INTEGER,
         defaultValue:null
     },
     ratingCount:{
-        type:"INTEGER",
+        type:DataTypes.INTEGER,
         defaultValue:null
     }
 },{
