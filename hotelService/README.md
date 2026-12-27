@@ -264,3 +264,9 @@ On systems where the npm PowerShell scripts are allowed, the equivalent npm/npx 
 ```bash
 npx tsc --noEmit
 ```
+
+## Day 2
+
+- Added `sequelize.config.js` to register TypeScript code.
+- Added `rating` and `rating_count` columns to the database.
+
