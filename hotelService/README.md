@@ -270,3 +270,5 @@ npx tsc --noEmit
 - Added `sequelize.config.js` to register TypeScript code.
 - Added `rating` and `rating_count` columns to the database.
 
+- Added `hotel Models`  
+- and setup the `database connection` 

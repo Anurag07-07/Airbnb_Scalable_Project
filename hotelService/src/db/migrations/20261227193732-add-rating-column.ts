@@ -9,7 +9,7 @@ module.exports = {
       `
       ALTER TABLE hotels
       ADD COLUMN rating DECIMAL(3,2) DEFAULT NULL,
-      ADD COLUMN rating_count INT DEFAULT NULL;   
+      ADD COLUMN ratingCount INT DEFAULT NULL;   
       `
     )
   },
