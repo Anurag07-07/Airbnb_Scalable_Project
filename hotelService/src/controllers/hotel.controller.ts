@@ -1,5 +1,6 @@
 import { NextFunction, Request, Response } from "express";
-import { createHotelService, getHotelByIdService } from "../services/hotel.service";
+import { createHotelService, getAllHotelService, getHotelByIdService } from "../services/hotel.service";
+import { StatusCodes } from "http-status-codes";
 
 export async function createHotelHandler(req:Request,res:Response,next:NextFunction) {
 
@@ -7,7 +8,7 @@ export async function createHotelHandler(req:Request,res:Response,next:NextFunct
     const hotelResponse = await createHotelService(req.body)
 
     //Return Response
-    res.status(201).json({
+    res.status(StatusCodes.CREATED).json({
         message:"Hotel Created Successfully",
         success:true,
         data:hotelResponse
@@ -20,7 +21,7 @@ export async function getHotelByIdHandler(req:Request,res:Response,next:NextFunc
     const hotelResponse = await getHotelByIdService(Number(req.params.id))
 
     //Return Response
-    res.status(201).json({
+    res.status(StatusCodes.OK).json({
         message:"Hotel Found Successfully",
         success:true,
         data:hotelResponse
@@ -28,13 +29,22 @@ export async function getHotelByIdHandler(req:Request,res:Response,next:NextFunc
 }
 
 export async function getAllHotelsHandler(req:Request,res:Response,next:NextFunction) {
+    
+    //Service Call 
+    const hotelResponse = await getAllHotelService();
 
+    //Return Response 
+    res.status(StatusCodes.OK).json({
+        message:`Hotel Found Successfully`,
+        success:true,
+        data:hotelResponse
+    })
 }
 
 export async function updateHotelHandler(req:Request,res:Response,next:NextFunction) {
-
+    res.status(StatusCodes.NOT_IMPLEMENTED)
 }
 
 export async function deleteHotelHandler(req:Request,res:Response,next:NextFunction) {
-
+    res.status(StatusCodes.NOT_IMPLEMENTED)
 }

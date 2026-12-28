@@ -28,3 +28,16 @@ export async function getHotelById(id:number) {
 
     return hotel;
 }
+
+export async function getAllHotels() {
+    const hotel = await Hotel.findAll();
+
+    console.log(hotel);
+
+    if (!hotel) {
+        console.log(`No Hotel Present`);
+        throw new NotFoundError('No Hotel registered')
+    }
+
+    return hotel;
+}
