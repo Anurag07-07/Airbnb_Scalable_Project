@@ -17,6 +17,7 @@ This README reflects the implementation currently present in this service. Featu
 - dotenv for environment configuration
 - Nodemon and ts-node for development
 - Sequelize CLI for migrations
+- `http-status-codes` for named HTTP response codes
 
 ## Completed Features
 
@@ -35,7 +36,9 @@ This README reflects the implementation currently present in this service. Featu
 | `GET` | `/api/v1/ping/` | Runs Zod validation and then returns `Pong!` |
 | `GET` | `/api/v1/ping/health` | Returns `OK` with HTTP 200 |
 | `POST` | `/api/v1/hotels/` | Validates and creates a hotel |
+| `GET` | `/api/v1/hotels/` | Returns all hotels that have not been soft deleted |
 | `GET` | `/api/v1/hotels/:id` | Finds a hotel by ID |
+| `DELETE` | `/api/v1/hotels/:id` | Soft deletes a hotel by setting `deleted_at` |
 | `GET` | `/api/v1/hotels/health` | A hotel health route is defined, but `/:id` may match it first |
 | `ALL` | `/api/v2/*` | Router scaffold exists; no routes are implemented yet |
 
@@ -76,9 +79,12 @@ The ping response is:
   - `created_at`
   - `updated_at`
 - An add-rating migration adds `rating` and `rating_count` columns
+- A deleted-at migration adds `deleted_at` to support soft deletion
 - A Sequelize `Hotel` model maps the hotel table to the TypeScript application
 - The service authenticates the Sequelize database connection during server startup
 - Hotel request data is described by a Zod validator and a TypeScript DTO
+- `getAllHotels()` excludes records with a non-null `deleted_at` value
+- `DELETE /api/v1/hotels/:id` sets `deleted_at` instead of removing the database record
 - The migration includes an undo operation that drops the `hotels` table
 - Initial `.env` setup is present for local development
 
@@ -98,7 +104,8 @@ hotelService/
 |   |-- db/
 |   |   |-- migrations/
 |   |   |   |-- 20261226164239-create-table-hotel.ts
-|   |   |   `-- 20261227193732-add-rating-column.ts
+|   |   |   |-- 20261227193732-add-rating-column.ts
+|   |   |   `-- 20261228214110-add-column-deletedAt.ts
 |   |   `-- models/
 |   |       |-- hotel.ts
 |   |       |-- index.js
@@ -257,6 +264,18 @@ Get a hotel by ID:
 curl http://localhost:3001/api/v1/hotels/1
 ```
 
+Get all active hotels:
+
+```bash
+curl http://localhost:3001/api/v1/hotels/
+```
+
+Soft delete a hotel:
+
+```bash
+curl -X DELETE http://localhost:3001/api/v1/hotels/1
+```
+
 ## Current Development Status
 
 Implemented:
@@ -277,12 +296,15 @@ Implemented:
 - [x] Hotel controller, service, and repository layers
 - [x] Create hotel endpoint
 - [x] Get hotel by ID endpoint
+- [x] Get all active hotels endpoint
+- [x] Soft-delete hotel endpoint
+- [x] `deleted_at` database column
 - [x] Sequelize CLI path configuration
 
 Not yet implemented:
 
 - [ ] Complete Hotel CRUD API
-- [ ] Update and delete hotel endpoints
+- [ ] Update hotel endpoint
 - [ ] API v2 routes
 - [ ] Automated tests
 - [ ] Docker/container setup
@@ -294,8 +316,11 @@ Not yet implemented:
 
 - The ping route currently applies body validation to a `GET` request. This may need to be changed to an appropriate HTTP method or validation target.
 - The hotel validator currently accepts `rating` and `ratingCount` as strings, while the DTO and repository use numbers.
-- The hotel get-by-ID route currently returns HTTP `201`; it should generally return HTTP `200`.
 - The hotel router defines `/:id` before `/health`, so `/api/v1/hotels/health` may be captured as an ID request.
+- Soft deletion is manual in the repository; Sequelize does not yet have a configured `paranoid` model option.
+- The delete handler currently responds with HTTP `301 MOVED PERMANENTLY`, which is not the usual HTTP status for a successful deletion.
+- The update hotel handler is only a `501 Not Implemented` placeholder.
+- The repository's `getAllHotels()` checks `deleted_at`, but an empty array is truthy, so it will not trigger the not-found error.
 - The v2 router is currently only a scaffold.
 - Log storage in MongoDB is marked as future work.
 - The existing `.env` file contains local credentials and is ignored by Git; a fresh setup should use environment-specific credentials instead.
@@ -325,3 +350,12 @@ npx tsc --noEmit
 - Set up the Sequelize MySQL database connection.
 - Added controller, service, and repository layers for hotels.
 - Added `POST /api/v1/hotels/` and `GET /api/v1/hotels/:id` routes.
+
+# Day 3
+
+- Added a migration for the `deleted_at` column.
+- Added `deletedAt` to the Sequelize `Hotel` model.
+- Added the get-all-hotels handler and repository query.
+- Get-all-hotels now filters out records whose `deleted_at` value is set.
+- Implemented a hotel soft-delete handler using the controller, service, and repository layers.
+- Soft deletion sets `deleted_at` to the current date instead of removing the database row.

@@ -30,14 +30,32 @@ export async function getHotelById(id:number) {
 }
 
 export async function getAllHotels() {
-    const hotel = await Hotel.findAll();
+    const hotel = await Hotel.findAll({
+        where:{
+            deletedAt:null
+        }
+    });
 
     console.log(hotel);
 
     if (!hotel) {
-        console.log(`No Hotel Present`);
+        logger.error(`No Hotel Present`);
         throw new NotFoundError('No Hotel registered')
     }
+
+    return hotel;
+}
+
+export async function softDeleteHotel(id:number) {
+    const hotel = await Hotel.findByPk(id);
+
+    if (!hotel) {
+        logger.error(`Hotel with ${id} not present`)
+        throw new NotFoundError(`Hotle with Id ${id} not found`)
+    }
+
+    hotel.deletedAt = new Date();
+    await hotel.save();
 
     return hotel;
 }

@@ -12,7 +12,8 @@ class Hotel extends Model<InferAttributes<Hotel>,InferCreationAttributes<Hotel>>
     declare rating?:number;
     declare ratingCount?:number;
     declare createdAt:CreationOptional<Date>;
-    declare updatedAt:CreationOptional<Date>
+    declare updatedAt:CreationOptional<Date>;
+    declare deletedAt:CreationOptional<Date | null>;
 };
 
 // How this class connect with hotel table 
@@ -44,6 +45,11 @@ Hotel.init({
     updatedAt:{
         type:DataTypes.DATE,
         defaultValue:new Date()
+    },
+    deletedAt:{
+        type:DataTypes.DATE,
+        defaultValue:null,
+        allowNull:true
     },
     rating:{
         type:DataTypes.INTEGER,
