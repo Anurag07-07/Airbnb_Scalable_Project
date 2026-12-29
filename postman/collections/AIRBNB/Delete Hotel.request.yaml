@@ -1,6 +1,6 @@
 $kind: http-request
-url: http://localhost:3000/api/v1/hotels/2
-method: GET
+url: "{{dev_server}}/hotels/2"
+method: DELETE
 body:
   type: json
   content: "{\r
@@ -12,4 +12,4 @@ body:
     \    \"address\":\"New Delhi\"\r
 
     }"
-order: 3000
+order: 4000

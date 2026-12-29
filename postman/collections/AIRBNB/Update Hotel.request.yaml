@@ -1,0 +1,15 @@
+$kind: http-request
+url: http://localhost:3000/api/v1/hotels/2
+method: GET
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\":\"Raddison Blue\",\r
+
+    \    \"location\":\"New Delhi\",\r
+
+    \    \"address\":\"New Delhi\"\r
+
+    }"
+order: 1392
