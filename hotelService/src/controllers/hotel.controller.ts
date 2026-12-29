@@ -1,5 +1,5 @@
 import { NextFunction, Request, Response } from "express";
-import { createHotelService, getAllHotelService, getHotelByIdService, softDeleteHotelService } from "../services/hotel.service";
+import { createHotelService, getAllHotelService, getHotelByIdService, softDeleteHotelService, updateHotelService } from "../services/hotel.service";
 import { StatusCodes } from "http-status-codes";
 
 export async function createHotelHandler(req:Request,res:Response,next:NextFunction) {
@@ -42,7 +42,13 @@ export async function getAllHotelsHandler(req:Request,res:Response,next:NextFunc
 }
 
 export async function updateHotelHandler(req:Request,res:Response,next:NextFunction) {
-    res.status(StatusCodes.NOT_IMPLEMENTED)
+    //Calling Service 
+    const hotelResponse = await updateHotelService(Number(req.params.id),req.body);
+    res.status(StatusCodes.OK).json({
+        message:`Hotel Updated Successfully`,
+        success:true,
+        data:hotelResponse
+    })
 }
 
 export async function deleteHotelHandler(req:Request,res:Response,next:NextFunction) {

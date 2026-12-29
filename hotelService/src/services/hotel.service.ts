@@ -1,5 +1,5 @@
 import { createHotelDTO } from "../dtos/hotel.dtos";
-import { createHotel,  getAllHotels, getHotelById, softDeleteHotel } from "../repository/hotel.repo";
+import { createHotel,  getAllHotels, getHotelById, softDeleteHotel, updateHotel } from "../repository/hotel.repo";
 
 //This layer is for business logic 
 export async function createHotelService(hotelData:createHotelDTO) {
@@ -19,5 +19,10 @@ export async function getAllHotelService() {
 
 export async function softDeleteHotelService(id:number) {
     const hotel = await softDeleteHotel(id);
+    return hotel;
+}
+
+export async function updateHotelService(id:number,data:createHotelDTO) {
+    const hotel = await updateHotel(id,data);
     return hotel;
 }

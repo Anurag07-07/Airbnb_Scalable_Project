@@ -59,3 +59,33 @@ export async function softDeleteHotel(id:number) {
 
     return hotel;
 }
+
+export async function updateHotel(id:number,data:createHotelDTO) {
+    //Find the hotel with this id
+    const hotel = await Hotel.findByPk(id);
+
+    if (!hotel) {
+        logger.error(`Hotel with ${id} not present`)
+        throw new Error(`Hotel not Present with id ${id}`)
+    }
+
+    if (hotel.deletedAt!=null) {
+        logger.error(`Hotel with ${id} not present`)
+        throw new Error(`Hotel not Present with id ${id}`)
+    }
+
+    //If Find Hotel
+    const updated_hotel = Hotel.update({
+        name:data.name,
+        address:data.address,
+        location:data.location,
+        rating:data.rating,
+        ratingCount:data.ratingCount
+    },{
+        where:{
+            id:hotel.id
+        }
+    })
+    //Then Update the data
+    return updated_hotel   
+}
