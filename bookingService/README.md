@@ -1,31 +1,11 @@
-## Steps to setup the starter template
+Table Open Cache
+https://share.google/aimode/XurNG9w5Pb0Zn0FaD
+https://share.google/aimode/q0N89yUs9b2kgLphV
 
-1. Clone the project
+Pool Buffer
+https://share.google/aimode/5xTxfaw9ve5WeOWdp
+https://share.google/aimode/1GO0tRlmok7YM12V5
 
-```
-git clone https://github.com/singhsanket143/Express-Typescript-Starter-Project.git <ProjectName>
-```
-
-2. Move in to the folder structure
-
-```
-cd <ProjectName>
-```
-
-3. Install npm dependencies
-
-```
-npm i
-```
-
-4. Create a new .env file in the root directory and add the `PORT` env variable
-
-```
-echo PORT=3000 >> .env
-```
-
-5. Start the express server
-
-```
-npm run dev
-```
+Redo Logs
+https://share.google/aimode/McpP2HRtFnlJUfDrN
+https://share.google/aimode/4ePOjkivnzIFLvKkO
