@@ -19,3 +19,6 @@ https://share.gemini.google/zrCSPSKO5AwD
 Idempotency 
 https://share.gemini.google/fpkukrYlbJNr
 https://share.gemini.google/c3iaaLfpJQqS
+
+Concurrency Problems
+https://share.gemini.google/rgFnSNpafi1V
