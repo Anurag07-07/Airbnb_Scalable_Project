@@ -15,3 +15,7 @@ https://share.gemini.google/qcc9vi4ibTYX
 
 Elastic Search 
 https://share.gemini.google/zrCSPSKO5AwD
+
+Idempotency 
+https://share.gemini.google/fpkukrYlbJNr
+https://share.gemini.google/c3iaaLfpJQqS
