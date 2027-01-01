@@ -9,3 +9,9 @@ https://share.google/aimode/1GO0tRlmok7YM12V5
 Redo Logs
 https://share.google/aimode/McpP2HRtFnlJUfDrN
 https://share.google/aimode/4ePOjkivnzIFLvKkO
+
+Cache
+https://share.gemini.google/qcc9vi4ibTYX
+
+Elastic Search 
+https://share.gemini.google/zrCSPSKO5AwD
