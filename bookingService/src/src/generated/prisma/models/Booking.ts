@@ -31,6 +31,7 @@ export type BookingAvgAggregateOutputType = {
   userId: number | null
   hotelId: number | null
   totalGuests: number | null
+  bookingAmount: number | null
 }
 
 export type BookingSumAggregateOutputType = {
@@ -38,6 +39,7 @@ export type BookingSumAggregateOutputType = {
   userId: number | null
   hotelId: number | null
   totalGuests: number | null
+  bookingAmount: number | null
 }
 
 export type BookingMinAggregateOutputType = {
@@ -47,6 +49,7 @@ export type BookingMinAggregateOutputType = {
   createdAt: Date | null
   updatedAt: Date | null
   totalGuests: number | null
+  bookingAmount: number | null
   status: $Enums.BookingStatus | null
 }
 
@@ -57,6 +60,7 @@ export type BookingMaxAggregateOutputType = {
   createdAt: Date | null
   updatedAt: Date | null
   totalGuests: number | null
+  bookingAmount: number | null
   status: $Enums.BookingStatus | null
 }
 
@@ -67,6 +71,7 @@ export type BookingCountAggregateOutputType = {
   createdAt: number
   updatedAt: number
   totalGuests: number
+  bookingAmount: number
   status: number
   _all: number
 }
@@ -77,6 +82,7 @@ export type BookingAvgAggregateInputType = {
   userId?: true
   hotelId?: true
   totalGuests?: true
+  bookingAmount?: true
 }
 
 export type BookingSumAggregateInputType = {
@@ -84,6 +90,7 @@ export type BookingSumAggregateInputType = {
   userId?: true
   hotelId?: true
   totalGuests?: true
+  bookingAmount?: true
 }
 
 export type BookingMinAggregateInputType = {
@@ -93,6 +100,7 @@ export type BookingMinAggregateInputType = {
   createdAt?: true
   updatedAt?: true
   totalGuests?: true
+  bookingAmount?: true
   status?: true
 }
 
@@ -103,6 +111,7 @@ export type BookingMaxAggregateInputType = {
   createdAt?: true
   updatedAt?: true
   totalGuests?: true
+  bookingAmount?: true
   status?: true
 }
 
@@ -113,6 +122,7 @@ export type BookingCountAggregateInputType = {
   createdAt?: true
   updatedAt?: true
   totalGuests?: true
+  bookingAmount?: true
   status?: true
   _all?: true
 }
@@ -210,6 +220,7 @@ export type BookingGroupByOutputType = {
   createdAt: Date
   updatedAt: Date
   totalGuests: number
+  bookingAmount: number
   status: $Enums.BookingStatus
   _count: BookingCountAggregateOutputType | null
   _avg: BookingAvgAggregateOutputType | null
@@ -243,6 +254,7 @@ export type BookingWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Booking"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Booking"> | Date | string
   totalGuests?: Prisma.IntFilter<"Booking"> | number
+  bookingAmount?: Prisma.IntFilter<"Booking"> | number
   status?: Prisma.EnumBookingStatusFilter<"Booking"> | $Enums.BookingStatus
   idempotencyKey?: Prisma.XOR<Prisma.IdempotencyKeyNullableScalarRelationFilter, Prisma.IdempotencyKeyWhereInput> | null
 }
@@ -254,6 +266,7 @@ export type BookingOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   totalGuests?: Prisma.SortOrder
+  bookingAmount?: Prisma.SortOrder
   status?: Prisma.SortOrder
   idempotencyKey?: Prisma.IdempotencyKeyOrderByWithRelationInput
 }
@@ -268,6 +281,7 @@ export type BookingWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"Booking"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Booking"> | Date | string
   totalGuests?: Prisma.IntFilter<"Booking"> | number
+  bookingAmount?: Prisma.IntFilter<"Booking"> | number
   status?: Prisma.EnumBookingStatusFilter<"Booking"> | $Enums.BookingStatus
   idempotencyKey?: Prisma.XOR<Prisma.IdempotencyKeyNullableScalarRelationFilter, Prisma.IdempotencyKeyWhereInput> | null
 }, "id">
@@ -279,6 +293,7 @@ export type BookingOrderByWithAggregationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   totalGuests?: Prisma.SortOrder
+  bookingAmount?: Prisma.SortOrder
   status?: Prisma.SortOrder
   _count?: Prisma.BookingCountOrderByAggregateInput
   _avg?: Prisma.BookingAvgOrderByAggregateInput
@@ -297,6 +312,7 @@ export type BookingScalarWhereWithAggregatesInput = {
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Booking"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Booking"> | Date | string
   totalGuests?: Prisma.IntWithAggregatesFilter<"Booking"> | number
+  bookingAmount?: Prisma.IntWithAggregatesFilter<"Booking"> | number
   status?: Prisma.EnumBookingStatusWithAggregatesFilter<"Booking"> | $Enums.BookingStatus
 }
 
@@ -306,6 +322,7 @@ export type BookingCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   totalGuests?: number
+  bookingAmount: number
   status?: $Enums.BookingStatus
   idempotencyKey?: Prisma.IdempotencyKeyCreateNestedOneWithoutBookingInput
 }
@@ -317,6 +334,7 @@ export type BookingUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   totalGuests?: number
+  bookingAmount: number
   status?: $Enums.BookingStatus
   idempotencyKey?: Prisma.IdempotencyKeyUncheckedCreateNestedOneWithoutBookingInput
 }
@@ -327,6 +345,7 @@ export type BookingUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   totalGuests?: Prisma.IntFieldUpdateOperationsInput | number
+  bookingAmount?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   idempotencyKey?: Prisma.IdempotencyKeyUpdateOneWithoutBookingNestedInput
 }
@@ -338,6 +357,7 @@ export type BookingUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   totalGuests?: Prisma.IntFieldUpdateOperationsInput | number
+  bookingAmount?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   idempotencyKey?: Prisma.IdempotencyKeyUncheckedUpdateOneWithoutBookingNestedInput
 }
@@ -349,6 +369,7 @@ export type BookingCreateManyInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   totalGuests?: number
+  bookingAmount: number
   status?: $Enums.BookingStatus
 }
 
@@ -358,6 +379,7 @@ export type BookingUpdateManyMutationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   totalGuests?: Prisma.IntFieldUpdateOperationsInput | number
+  bookingAmount?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
 }
 
@@ -368,6 +390,7 @@ export type BookingUncheckedUpdateManyInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   totalGuests?: Prisma.IntFieldUpdateOperationsInput | number
+  bookingAmount?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
 }
 
@@ -378,6 +401,7 @@ export type BookingCountOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   totalGuests?: Prisma.SortOrder
+  bookingAmount?: Prisma.SortOrder
   status?: Prisma.SortOrder
 }
 
@@ -386,6 +410,7 @@ export type BookingAvgOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   hotelId?: Prisma.SortOrder
   totalGuests?: Prisma.SortOrder
+  bookingAmount?: Prisma.SortOrder
 }
 
 export type BookingMaxOrderByAggregateInput = {
@@ -395,6 +420,7 @@ export type BookingMaxOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   totalGuests?: Prisma.SortOrder
+  bookingAmount?: Prisma.SortOrder
   status?: Prisma.SortOrder
 }
 
@@ -405,6 +431,7 @@ export type BookingMinOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   totalGuests?: Prisma.SortOrder
+  bookingAmount?: Prisma.SortOrder
   status?: Prisma.SortOrder
 }
 
@@ -413,6 +440,7 @@ export type BookingSumOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   hotelId?: Prisma.SortOrder
   totalGuests?: Prisma.SortOrder
+  bookingAmount?: Prisma.SortOrder
 }
 
 export type BookingNullableScalarRelationFilter = {
@@ -458,6 +486,7 @@ export type BookingCreateWithoutIdempotencyKeyInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   totalGuests?: number
+  bookingAmount: number
   status?: $Enums.BookingStatus
 }
 
@@ -468,6 +497,7 @@ export type BookingUncheckedCreateWithoutIdempotencyKeyInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   totalGuests?: number
+  bookingAmount: number
   status?: $Enums.BookingStatus
 }
 
@@ -493,6 +523,7 @@ export type BookingUpdateWithoutIdempotencyKeyInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   totalGuests?: Prisma.IntFieldUpdateOperationsInput | number
+  bookingAmount?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
 }
 
@@ -503,6 +534,7 @@ export type BookingUncheckedUpdateWithoutIdempotencyKeyInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   totalGuests?: Prisma.IntFieldUpdateOperationsInput | number
+  bookingAmount?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
 }
 
@@ -515,6 +547,7 @@ export type BookingSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   createdAt?: boolean
   updatedAt?: boolean
   totalGuests?: boolean
+  bookingAmount?: boolean
   status?: boolean
   idempotencyKey?: boolean | Prisma.Booking$idempotencyKeyArgs<ExtArgs>
 }, ExtArgs["result"]["booking"]>
@@ -528,10 +561,11 @@ export type BookingSelectScalar = {
   createdAt?: boolean
   updatedAt?: boolean
   totalGuests?: boolean
+  bookingAmount?: boolean
   status?: boolean
 }
 
-export type BookingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "hotelId" | "createdAt" | "updatedAt" | "totalGuests" | "status", ExtArgs["result"]["booking"]>
+export type BookingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "hotelId" | "createdAt" | "updatedAt" | "totalGuests" | "bookingAmount" | "status", ExtArgs["result"]["booking"]>
 export type BookingInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   idempotencyKey?: boolean | Prisma.Booking$idempotencyKeyArgs<ExtArgs>
 }
@@ -548,6 +582,7 @@ export type $BookingPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     createdAt: Date
     updatedAt: Date
     totalGuests: number
+    bookingAmount: number
     status: $Enums.BookingStatus
   }, ExtArgs["result"]["booking"]>
   composites: {}
@@ -925,6 +960,7 @@ export interface BookingFieldRefs {
   readonly createdAt: Prisma.FieldRef<"Booking", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Booking", 'DateTime'>
   readonly totalGuests: Prisma.FieldRef<"Booking", 'Int'>
+  readonly bookingAmount: Prisma.FieldRef<"Booking", 'Int'>
   readonly status: Prisma.FieldRef<"Booking", 'BookingStatus'>
 }
     

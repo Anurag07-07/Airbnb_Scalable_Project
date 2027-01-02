@@ -1,4 +1,4 @@
-import { Prisma } from "../generated/prisma/client";
+import { Prisma } from "../src/generated/prisma/client";
 import { prismaClient } from "../prisma/client";
 
 export async function createBooking(bookingData:Prisma.BookingCreateInput) {

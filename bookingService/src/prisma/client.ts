@@ -1,6 +1,7 @@
 import { PrismaMariaDb } from "@prisma/adapter-mariadb";
-import { PrismaClient } from "../generated/prisma/client";
+
 import { serverConfig } from "../config";
+import { PrismaClient } from "../src/generated/prisma/client";
 
 
 const adapter = new PrismaMariaDb(serverConfig.DATABASE_URL)
