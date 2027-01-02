@@ -3,6 +3,7 @@ import dotenv from 'dotenv';
 
 type ServerConfig = {
     PORT: number
+    DATABASE_URL:string
 }
 
 function loadEnv() {
@@ -10,8 +11,10 @@ function loadEnv() {
     console.log(`Environment variables loaded`);
 }
 
+
 loadEnv();
 
 export const serverConfig: ServerConfig = {
-    PORT: Number(process.env.PORT) || 3001
+    PORT: Number(process.env.PORT) || 3001,
+    DATABASE_URL:process.env.DATABASE_URL || "mysql://root:password@localhost:3306/mydb"
 };
