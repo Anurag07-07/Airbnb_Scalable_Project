@@ -61,3 +61,6 @@ DATABASE_URL="mysql://username:password@localhost:3306/mydb"
 
 for migration 
 npx prisma7 migrate dev --name <name>
+
+//Prisma 
+https://share.gemini.google/yxVhMeqr1hq4
