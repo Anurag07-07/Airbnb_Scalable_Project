@@ -64,3 +64,12 @@ npx prisma7 migrate dev --name <name>
 
 //Prisma 
 https://share.gemini.google/yxVhMeqr1hq4
+
+Redis Setup 
+https://share.gemini.google/yQdCMzX3eneO
+
+mySQL Prisma setup 
+https://share.gemini.google/Q7J4OQ4YiFbo 
+
+Problem I Face 
+https://share.gemini.google/ceNqOqOQON8h
